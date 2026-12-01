@@ -1060,6 +1060,16 @@ function SavedScreen({ savedSet, places, regions, lang, t, openPlace, toggleSave
 function BlogScreen({ lang }) {
   const posts = [
     {
+      emoji: '🍳',
+      tag: lang === 'he' ? 'הכירו את השפית · כתבה אורחת' : 'Meet the Chef · Guest Feature',
+      title: lang === 'he' ? 'מהיער למטבח ועד לקו הסיום' : 'From the Forest to the Kitchen to the Finish Line',
+      desc: lang === 'he'
+        ? 'אוגנה, שפית וספורטאית מליטא, על ליקוט בדזוקיה, מטבחים מקצועיים, ריצה וקרוספיט. כולל מתכון.'
+        : 'Ugnė, a Lithuanian chef and athlete, on foraging in Dzūkija, professional kitchens, running and CrossFit. Recipe included.',
+      href: lang === 'he' ? '/blog/ugne-chef-forest-kitchen-finish-line?lang=he' : '/blog/ugne-chef-forest-kitchen-finish-line',
+      time: lang === 'he' ? '3 דק׳ קריאה' : '3 min read',
+    },
+    {
       emoji: '🥂',
       tag: lang === 'he' ? 'מאחורי הקלעים' : 'Behind the Scenes',
       title: lang === 'he' ? 'האנשים שמאחורי הסיפורים' : 'The People Behind the Stories',

@@ -32,6 +32,7 @@ const ARTICLES = {
   'blog/gravelindos-women-gravel-cycling.html': 'blog/gravelindos-women-gravel-cycling',
   'blog/goda-vilnius-coffee-story.html': 'blog/goda-vilnius-coffee-story',
   'blog/brew-gathering-vilnius.html': 'blog/brew-gathering-vilnius',
+  'blog/ugne-chef-forest-kitchen-finish-line.html': 'blog/ugne-chef-forest-kitchen-finish-line',
 };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
