@@ -1,0 +1,62 @@
+name: Site health check
+
+# Checks the live site the way a visitor reaches it: every page in the sitemap,
+# every image/script/style those pages load, internal links, robots.txt,
+# sitemap.xml, llms.txt, the Supabase data the app needs, and that the app's
+# own scripts compile. Read-only: it never changes the site.
+#
+# When it runs:
+#   - after every successful GitHub Pages deploy (a few minutes after a push)
+#   - every Monday morning, also checking links to external websites
+#   - on demand from the Actions tab ("Run workflow")
+#
+# A failed run means something is really broken. GitHub emails the failure;
+# the run's Summary page lists exactly what and where. No email = all good.
+on:
+  deployment_status:
+  schedule:
+    - cron: '17 5 * * 1'   # Monday 05:17 UTC (07:17 Israel in winter)
+  workflow_dispatch:
+    inputs:
+      external:
+        description: 'Also check links to external websites'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-health
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Same condition as purge-cf-cache.yml: only successful Pages deploys.
+    if: ${{ github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      # purge-cf-cache.yml runs on the same deploy event. Give it time to purge
+      # Cloudflare so we check the new files, not the cached old ones.
+      - name: Wait for the Cloudflare cache purge
+        if: ${{ github.event_name == 'deployment_status' }}
+        run: sleep 90
+
+      - name: Check pages, files and links
+        env:
+          CHECK_EXTERNAL: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.external) }}
+        run: python3 .github/scripts/site_health.py
+
+      - uses: actions/setup-node@v4
+        if: ${{ always() && hashFiles('jsx_urls.txt') != '' }}
+        with:
+          node-version: 20
+
+      - name: Check that the site's scripts compile
+        if: ${{ always() && hashFiles('jsx_urls.txt') != '' }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/babel" @babel/standalone@7.29.0 --no-audit --no-fund --silent
+          NODE_PATH="$RUNNER_TEMP/babel/node_modules" node .github/scripts/compile_scripts.js
