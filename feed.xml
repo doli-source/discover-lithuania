@@ -4,7 +4,7 @@
   xmlns:dc="http://purl.org/dc/elements/1.1/"
   xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Discover Lithuania — A Traveler's Guide</title>
+    <title>Lithuania Discovery — A Traveler's Guide</title>
     <link>https://lithuaniadiscovery.com</link>
     <description>170 handpicked places — cafés, restaurants, stays, nature spots and ready-made routes across 10 regions of Lithuania. By Niv Shimoni.</description>
     <language>en</language>
@@ -12,7 +12,7 @@
     <atom:link href="https://lithuaniadiscovery.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://lithuaniadiscovery.com/og-preview.png</url>
-      <title>Discover Lithuania</title>
+      <title>Lithuania Discovery</title>
       <link>https://lithuaniadiscovery.com</link>
     </image>
 

@@ -37,9 +37,9 @@ const STRINGS = {
     open: 'פתח'
   },
   en: {
-    siteName: 'Discover Lithuania',
+    siteName: 'Lithuania Discovery',
     siteSub: 'A Traveler\'s Guide to Lithuania',
-    tagline: 'Discover Lithuania — slow, tasty, unrushed',
+    tagline: 'Lithuania Discovery — slow, tasty, unrushed',
     heroSubtitle: 'Routes, food, and everything you need to fall for this small, magical country.',
     cta: 'Plan a Route',
     ctaSecond: 'Where to Eat',

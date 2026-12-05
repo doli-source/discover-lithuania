@@ -142,12 +142,12 @@ const REGION_NAMES_HE = {};
 // description, Open Graph, schema — has to be Hebrew in the served HTML.
 const STRINGS = {
   en: {
-    dir: 'ltr', country: 'Lithuania', site: 'Discover Lithuania',
+    dir: 'ltr', country: 'Lithuania', site: 'Lithuania Discovery',
     featuredIn: 'Featured in',
     about: 'About', details: 'Details', type: 'Type', hours: 'Hours',
     price: 'Price', website: 'Website', region: 'Region', map: 'Map',
     openMaps: 'Open in Google Maps', ctaTitle: 'Explore on the interactive map',
-    ctaBtn: 'Open in Discover Lithuania →', reviews: (n) => `(${n} reviews)`,
+    ctaBtn: 'Open in Lithuania Discovery →', reviews: (n) => `(${n} reviews)`,
     cta: (name, n) => `See ${name} alongside all ${n} handpicked places in Lithuania.`,
     fallbackDesc: (name, kind, region) => `${name} is a ${kind.toLowerCase()} in ${region}, Lithuania.`,
   },
@@ -666,7 +666,7 @@ ${buildSchema(p, lang)}
     'Price':'מחיר',
     'Region':'אזור',
     'See it on the map':'ראה על המפה',
-    'Discover Lithuania':'גלה את ליטא',
+    'Lithuania Discovery':'גלה את ליטא',
     "A Traveler's Guide":'מדריך הטיול שלך'
   };
   document.querySelectorAll('.card-title,.detail-label,.logo-name,.logo-sub').forEach(function(el){
@@ -684,7 +684,7 @@ ${buildSchema(p, lang)}
     el.textContent = el.textContent.replace(/\\(([\\d,]+) reviews\\)/, '($1 ביקורות)');
   });
   document.querySelectorAll('.cta-btn').forEach(function(el){
-    el.textContent = 'פתח ב‑Discover Lithuania ←';
+    el.textContent = 'פתח ב‑Lithuania Discovery ←';
   });
   document.querySelectorAll('a[href^="https://lithuaniadiscovery.com"]').forEach(function(a){
     var h = a.getAttribute('href');

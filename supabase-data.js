@@ -13,7 +13,7 @@
 
   const JSX_SCRIPTS = [
     '/tweaks-panel.jsx?v=20260626b',
-    '/shared.jsx?v=20261001a',
+    '/shared.jsx?v=20261205a',
     '/screens.jsx?v=20261201a',
     '/app.jsx?v=20261125a',
   ];

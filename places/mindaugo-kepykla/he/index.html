@@ -296,7 +296,7 @@
     'Price':'מחיר',
     'Region':'אזור',
     'See it on the map':'ראה על המפה',
-    'Discover Lithuania':'גלה את ליטא',
+    'Lithuania Discovery':'גלה את ליטא',
     "A Traveler's Guide":'מדריך הטיול שלך'
   };
   document.querySelectorAll('.card-title,.detail-label,.logo-name,.logo-sub').forEach(function(el){
@@ -314,7 +314,7 @@
     el.textContent = el.textContent.replace(/\(([\d,]+) reviews\)/, '($1 ביקורות)');
   });
   document.querySelectorAll('.cta-btn').forEach(function(el){
-    el.textContent = 'פתח ב‑Discover Lithuania ←';
+    el.textContent = 'פתח ב‑Lithuania Discovery ←';
   });
   document.querySelectorAll('a[href^="https://lithuaniadiscovery.com"]').forEach(function(a){
     var h = a.getAttribute('href');
