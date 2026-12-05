@@ -442,12 +442,12 @@
       </div>
     </a>
     <div class="nav-right">
-      <button class="lang-btn" id="lb" onclick="toggleLang()">עב</button>
+      <button class="lang-btn" id="lb" onclick="toggleLang()">EN</button>
       <a href="https://lithuaniadiscovery.com/he/" class="nav-back" data-en="← All guides" data-he="← כל המדריכים">← כל המדריכים</a>
     </div>
   </nav>
 
-  <div id="blog" dir="ltr">
+  <div id="blog" dir="rtl" lang="he">
   <div class="container">
 
     <div class="breadcrumb">
@@ -925,7 +925,7 @@
   </div><!-- /blog -->
 
   <script>
-    var isHe = new URLSearchParams(window.location.search).get('lang') === 'he';
+    var isHe = new URLSearchParams(window.location.search).get('lang') !== 'en';
 
     function applyLang() {
       var blog = document.getElementById('blog');
