@@ -16,6 +16,10 @@ on:
   deployment_status:
   schedule:
     - cron: '17 5 * * 1'   # Monday 05:17 UTC (07:17 Israel in winter)
+    # Backup: GitHub drops or delays scheduled runs under load (14.12.2026 never
+    # ran; 7.12 ran 12h late). A second Monday slot keeps the weekly external
+    # link check from being skipped. Running twice is harmless (read-only).
+    - cron: '47 9 * * 1'   # Monday 09:47 UTC (11:47 Israel in winter)
   workflow_dispatch:
     inputs:
       external:
