@@ -11,6 +11,8 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE_URL = 'https://lithuaniadiscovery.com';
+// Regions with a real, indexable Hebrew page at /explore/<region>/he/ (link there, not to ?lang=he).
+const HE_REGION_PAGES = new Set(['countryside','curonian','druskininkai','kaunas','klaipeda','moletai','palanga','trakai','vilnius','zarasai']);
 const SUPABASE_URL = 'https://hsovwydscmwyyvsemudg.supabase.co';
 const SUPABASE_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhzb3Z3eWRzY213eXl2c2VtdWRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMDkzOTEsImV4cCI6MjEwMTY4NTM5MX0.OdiHpVogpp_5U7v-XxHdapRhpP-Zz--7Yw82X0zWruA';
@@ -115,6 +117,12 @@ const EN_TITLE = {
   'spricas-brunch':      "Spricas Brunch Vilnius: One of the Most Talked-About Brunch Spots",
   'mon':                 'mon. Vilnius: Specialty Coffee & Brunch with a Hidden Courtyard',
   'coffee-circus-piano': 'Coffee Circus Piano Vilnius: Specialty Coffee Around a Big Red Piano',
+  'osh-halal':           'OSH Halal Vilnius: Uzbek Plov on Kalvarijų Street',
+};
+// English meta description overrides (GSC Dec 2026: "osh vilnius" at ~8-12,
+// 0 clicks; the default cut ended mid-sentence). Facts from the page itself.
+const EN_DESC = {
+  'osh-halal': 'OSH Halal in Vilnius: authentic Uzbek plov on Kalvarijų Street, halal certified, generous portions for €5–10. Opening hours and map from a local guide.',
 };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -331,6 +339,8 @@ function view(p, lang) {
       (has.length ? ` כולל ${has.join(' ו')}.` : '');
   }
 
+  if (!he && EN_DESC[p.id]) desc = EN_DESC[p.id];
+
   let title = (he && HE_TITLE[p.id]) ? `${HE_TITLE[p.id]} | ${S.site}` : (!he && EN_TITLE[p.id]) ? `${EN_TITLE[p.id]} | ${S.site}` : `${name} — ${region}, ${S.country} | ${S.site}`;
   // Bing flags titles over 70 characters (Webmaster Tools, Nov 2026); the
   // site name is the first thing to go, it is also in og:site_name.
@@ -533,7 +543,7 @@ ${buildSchema(p, lang)}
 </head>
 <body>
   <nav class="topbar" aria-label="breadcrumb">
-    <a href="${v.he ? BASE_URL + '/?lang=he' : BASE_URL + '/'}">${escHtml(S.site)}</a>
+    <a href="${v.he ? BASE_URL + '/he/' : BASE_URL + '/'}">${escHtml(S.site)}</a>
     <span class="topbar-sep">›</span>
     <a href="${BASE_URL}/explore/${p.region}/">${escHtml(regionName)}</a>
     <span class="topbar-sep">›</span>
@@ -543,7 +553,7 @@ ${buildSchema(p, lang)}
   <header class="hero">
     <div class="kind-pill">${escHtml(kindLabel)}</div>
     <h1 class="place-name">${escHtml(p.emoji || '')} ${escHtml(v.name)}</h1>
-    <p class="region-line"><a href="${BASE_URL}/explore/${p.region}/${v.he ? '?lang=he' : ''}">${escHtml(regionName)}</a>, ${escHtml(S.country)}</p>
+    <p class="region-line"><a href="${BASE_URL}/explore/${p.region}/${v.he ? (HE_REGION_PAGES.has(p.region) ? 'he/' : '?lang=he') : ''}">${escHtml(regionName)}</a>, ${escHtml(S.country)}</p>
     ${p.rating ? `<div class="rating-row">${starsHtml}</div>` : ''}
   </header>
 
@@ -561,7 +571,7 @@ ${buildSchema(p, lang)}
         ${v.hours ? `<div class="detail"><div class="detail-label">${escHtml(S.hours)}</div><div class="detail-value">${escHtml(v.hours)}</div></div>` : ''}
         ${p.price ? `<div class="detail"><div class="detail-label">${escHtml(S.price)}</div><div class="detail-value">${escHtml(p.price)}</div></div>` : ''}
         ${p.website ? `<div class="detail"><div class="detail-label">${escHtml(S.website)}</div><div class="detail-value"><a class="website-link" href="${escHtml(p.website)}" target="_blank" rel="noopener">${escHtml(p.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></div></div>` : ''}
-        <div class="detail"><div class="detail-label">${escHtml(S.region)}</div><div class="detail-value"><a href="${BASE_URL}/explore/${p.region}/${v.he ? '?lang=he' : ''}">${escHtml(regionName)}</a></div></div>
+        <div class="detail"><div class="detail-label">${escHtml(S.region)}</div><div class="detail-value"><a href="${BASE_URL}/explore/${p.region}/${v.he ? (HE_REGION_PAGES.has(p.region) ? 'he/' : '?lang=he') : ''}">${escHtml(regionName)}</a></div></div>
         ${p.lat && p.lng ? `<div class="detail"><div class="detail-label">${escHtml(S.map)}</div><div class="detail-value"><a class="map-link" href="https://www.google.com/maps?q=${p.lat},${p.lng}" target="_blank" rel="noopener">${escHtml(S.openMaps)}</a></div></div>` : ''}
       </div>
     </div>
@@ -582,7 +592,7 @@ ${buildSchema(p, lang)}
     <div class="card cta-card">
       <h2>${escHtml(S.ctaTitle)}</h2>
       <p>${escHtml(S.cta(v.name, TOTAL_PLACES))}</p>
-      <a class="cta-btn" href="${BASE_URL}/?place=${p.id}${v.he ? '&lang=he' : ''}">${escHtml(S.ctaBtn)}</a>
+      <a class="cta-btn" href="${BASE_URL}/?place=${p.id}${v.he ? '&lang=he' : ''}" rel="nofollow">${escHtml(S.ctaBtn)}</a>
     </div>
   </main>
 
