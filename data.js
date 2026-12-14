@@ -705,7 +705,7 @@ const PLACES = [
     "source": "niv",
     "lat": 54.6742664,
     "lng": 25.2676354,
-    "website": "https://lamadeleine.lt/",
+    "website": "https://www.facebook.com/lamadeleinekepyklele/",
     "hours": "Mon-Sat 07:30-19:00 · Sun 08:00-17:00",
     "hoursHe": "ב'-ש' 07:30-19:00 · א' 08:00-17:00"
   },
