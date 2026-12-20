@@ -304,6 +304,12 @@
       website: 'https://ilzenbergas.lt/en/',
     });
 
+    // Places Niv wants at the top of the lists, in this order. Stable sort:
+    // every other place keeps its current order behind them.
+    const PIN_FIRST = ['aukstoji-liskiava', 'red-brick', 'sanctum-nature', 'ilzenberg-manor', 'seduva-jewish-museum'];
+    const pinRank = (p) => { const i = PIN_FIRST.indexOf(p.id); return i === -1 ? PIN_FIRST.length : i; };
+    PLACES.sort((a, b) => pinRank(a) - pinRank(b));
+
     window.LT_DATA = { REGIONS, PLACES, LANDMARKS, DISHES, ITINERARIES, FACTS, MAP_URL };
 
   } catch (err) {
