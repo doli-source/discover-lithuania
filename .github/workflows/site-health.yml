@@ -54,10 +54,10 @@ jobs:
           CHECK_EXTERNAL: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.external) }}
         run: python3 .github/scripts/site_health.py
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: ${{ always() && hashFiles('jsx_urls.txt') != '' }}
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Check that the site's scripts compile
         if: ${{ always() && hashFiles('jsx_urls.txt') != '' }}
